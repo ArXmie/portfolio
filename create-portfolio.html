@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создать портфолио | PortfolioHub</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .form-section {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.2em;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 7px;
+            font-size: 0.95em;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            font-size: 1em;
+            color: #2c3e50;
+            box-sizing: border-box;
+            transition: border-color 0.2s;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group .hint {
+            font-size: 0.83em;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .project-block {
+            border: 2px dashed #bdc3c7;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .project-block-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .btn-primary {
+            background: #2c3e50;
+            color: white;
+            padding: 14px 35px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: #3498db;
+        }
+
+        .btn-secondary {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #bdc3c7;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .step {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+
+        .step-num {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ecf0f1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .step.active .step-num {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .step.active {
+            color: #2c3e50;
+        }
+
+        .project-button {
+            width: 300px;
+            height: 150px;
+            background-color: #3498db;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="portfolio-page">
+
+<header>
+    <h1>PortfolioHub</h1>
+</header>
+
+<nav>
+    <a href="index.html">На главную</a>
+    <a href="profile.html">Мой профиль</a>
+    <a href="create-portfolio.html">Создать портфолио</a>
+</nav>
+
+<div class="hero" style="padding: 50px 20px;">
+    <h1 style="font-size: 2em;">Создать портфолио</h1>
+    <p>Заполните информацию о себе и своих проектах</p>
+</div>
+
+<div class="container">
+    <div class="step-indicator">
+        <div class="step active">
+            <div class="step-num">1</div>
+            <span>Личная информация</span>
+        </div>
+        <span style="color: #bdc3c7; align-self: center;">→</span>
+        <div class="step active">
+            <div class="step-num">2</div>
+            <span>Навыки</span>
+        </div>
+        <span style="color: #bdc3c7; align-self: center;">→</span>
+        <div class="step active">
+            <div class="step-num">3</div>
+            <span>Проекты</span>
+        </div>
+        <span style="color: #bdc3c7; align-self: center;">→</span>
+        <div class="step active">
+            <div class="step-num">4</div>
+            <span>Публикация</span>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>👤 Личная информация</h3>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="first-name">Имя *</label>
+                <input type="text" id="first-name" placeholder="Например: Артур">
+            </div>
+            <div class="form-group">
+                <label for="last-name">Фамилия *</label>
+                <input type="text" id="last-name" placeholder="Например: Иванов">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="specialty">Специализация *</label>
+            <select id="specialty">
+                <option value="">— Выберите специализацию —</option>
+                <option>Frontend-разработчик</option>
+                <option>Backend-разработчик</option>
+                <option>UI/UX-дизайнер</option>
+                <option>Fullstack-разработчик</option>
+                <option>Мобильный разработчик</option>
+                <option>Тестировщик (QA)</option>
+                <option>DevOps-инженер</option>
+                <option>Другое</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="bio">О себе *</label>
+            <textarea id="bio" placeholder="Расскажите о себе: опыт, подход к работе, чем занимаетесь..."></textarea>
+            <div class="hint">Минимум 50 символов. Отображается на вашей публичной странице.</div>
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="email">Email для связи</label>
+                <input type="email" id="email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label for="github">Ссылка на GitHub / сайт</label>
+                <input type="url" id="github" placeholder="https://github.com/username">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="photo">Фото профиля (ссылка на изображение)</label>
+            <input type="url" id="photo" placeholder="https://example.com/photo.jpg">
+            <div class="hint">Вставьте прямую ссылку на ваше фото (формат JPG, PNG).</div>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>🛠 Навыки</h3>
+
+        <div class="form-group">
+            <label for="skills">Ключевые навыки *</label>
+            <input type="text" id="skills" placeholder="Например: HTML, CSS, JavaScript, React, Git">
+            <div class="hint">Перечислите через запятую. Они будут отображены в разделе «Обо мне».</div>
+        </div>
+
+        <div class="form-group">
+            <label for="experience">Опыт работы</label>
+            <select id="experience">
+                <option value="">— Выберите опыт —</option>
+                <option>Нет опыта (студент / начинающий)</option>
+                <option>Менее 1 года</option>
+                <option>1–2 года</option>
+                <option>3–5 лет</option>
+                <option>Более 5 лет</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>📁 Мои проекты</h3>
+        <p style="color: #7f8c8d; font-size: 0.9em; margin-bottom: 20px;">Добавьте минимум 1 проект. Каждый проект отображается карточкой в вашем портфолио.</p>
+
+        <div class="project-block">
+            <div class="project-block-title">Проект 1</div>
+            <div class="form-group">
+                <label>Название проекта *</label>
+                <input type="text" placeholder="Например: Интернет-магазин на React">
+            </div>
+            <div class="form-group">
+                <label>Описание *</label>
+                <textarea placeholder="Что сделали? Какие технологии использовали? Каков результат?" style="min-height: 80px;"></textarea>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Обложка (ссылка на изображение)</label>
+                    <input type="url" placeholder="https://example.com/project.jpg">
+                </div>
+                <div class="form-group">
+                    <label>Ссылка на проект</label>
+                    <input type="url" placeholder="https://myproject.com">
+                </div>
+            </div>
+        </div>
+
+        <div сlass="project-button">
+            <p>Добавить еще</p>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h3>Публикация</h3>
+
+        <div class="form-group">
+            <label for="portfolio-name">Адрес вашего портфолио *</label>
+            <div style="display: flex; align-items: center; gap: 0;">
+                <span style="background: #ecf0f1; padding: 12px 15px; border: 2px solid #ecf0f1; border-right: none; border-radius: 8px 0 0 8px; color: #7f8c8d; font-size: 0.95em; white-space: nowrap;">portfoliohub.ru/</span>
+                <input type="text" id="portfolio-name" placeholder="имя-фамилия" style="border-radius: 0 8px 8px 0; border-left: none;">
+            </div>
+            <div class="hint">Только латинские буквы, цифры и дефис. Например: artur-ivanov</div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+            <button class="btn-secondary" onclick="window.location.href='profile.html'">← Назад к профилю</button>
+            <button class="btn-primary" onclick="alert('Портфолио сохранено! (демо-версия)')">Опубликовать портфолио</button>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    &copy; 2026 PortfolioHub - учебный проект
+</footer>
+
+</body>
+</html>
